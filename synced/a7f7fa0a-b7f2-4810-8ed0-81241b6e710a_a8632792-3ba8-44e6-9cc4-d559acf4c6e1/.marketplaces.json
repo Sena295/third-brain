@@ -1,0 +1,25 @@
+{
+  "etag": "W/\"I4IIe6Zkc0_5N1B-b_2OniJy6WglcxbG3lZ1s5_huV0\"",
+  "rows": [
+    {
+      "name": "My Uploads",
+      "scope": "account",
+      "source": {
+        "source": "claudeai"
+      },
+      "id": "marketplace_01V1ZU1rPZ5FJu4hPan1scgu",
+      "updated_at": "2026-09-23T16:38:37.90989Z"
+    },
+    {
+      "name": "anthropic-plugin-directory",
+      "display_name": "Anthropic Directory",
+      "scope": "default",
+      "source": {
+        "source": "claudeai"
+      },
+      "id": "marketplace_01VNB7JgJyYTuJiDfXSABKm3",
+      "updated_at": "2026-11-09T21:37:24.423147Z"
+    }
+  ],
+  "parserVersion": 1002
+}
