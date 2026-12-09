@@ -1,0 +1,9 @@
+﻿C:\Users\carlo\AppData\Roaming\npm
++-- @higgsfield/cli@1.1.26
++-- @openai/codex@0.167.0
++-- @vibe-kit/grok-cli@0.0.34
++-- bun@1.4.2
++-- dembrandt@0.39.2
++-- hyperframes@0.9.25
+`-- npm@12.0.2
+
