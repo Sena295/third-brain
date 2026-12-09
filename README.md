@@ -1,5 +1,9 @@
 # Second-Brain
 
+![Second Brain: skills ligadas num cérebro](docs/second-brain.svg)
+
+**[Ver demo interativa](https://sena295.github.io/Second-brain/)**
+
 > 68 Skills que uso no dia a dia: engenharia de dados, design de interface, automação, ferramentas de IA local e carreira.
 
 Este repositório reúne, de forma pública e reutilizável, meu "segundo cérebro" de skills e instruções persistentes que carrego para o Claude Code / Claude Skills, para que ele já chegue sabendo como eu gosto que código, design e análises sejam entregues.
