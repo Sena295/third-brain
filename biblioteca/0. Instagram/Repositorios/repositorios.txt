@@ -1,0 +1,122 @@
+https://github.com/addyosmani/agent-skills -- Skills de engenharia de produção para agentes de código
+https://github.com/ahujasid/mcp-for-blender -- MCP para controlar o Blender com Claude/LLMs
+https://github.com/ai-job-search-dev/ai-job-search -- Busca de emprego com IA rodando no Claude Code
+https://github.com/andrewyng/openworker -- Agente trabalhador open source do Andrew Ng
+https://github.com/AndyShaman/add_to_NotebookLM -- Extensão Chrome que importa vídeos do YouTube no NotebookLM
+https://github.com/anthropics/skills -- Biblioteca oficial de Agent Skills da Anthropic
+https://github.com/AppFlowy-IO/AppFlowy -- Alternativa open source ao Notion com IA
+https://github.com/AThevon/genjutsu -- Skills de creative coding: motion, microinterações e design systems
+https://github.com/ayghri/i-have-adhd -- Skill que impede o agente de enterrar a resposta em enrolação
+https://github.com/bilawalsidhu/gods-eye-view -- Planeta ao vivo com dados reais (OSINT) no navegador
+https://github.com/bitwarden/server -- Gerenciador de senhas open source (backend)
+https://github.com/blader/humanizer -- Skill que remove sinais de texto escrito por IA
+https://github.com/browser-use/browser-use -- Biblioteca Python para agentes de IA usarem o navegador
+https://github.com/calcom/cal.diy -- Agendamento open source (Cal.com)
+https://github.com/charlie947/social-media-skills -- Skills de conteúdo para posts, reels e legendas
+https://github.com/cheaper-inference/OmniRoute -- Gateway de IA grátis: um endpoint, centenas de provedores
+https://github.com/cline/cline -- Agente autônomo de programação (IDE, CLI, SDK)
+https://github.com/CloudAI-X/threejs-skills -- Skills para o Claude criar cenas 3D com Three.js
+https://github.com/CodebuffAI/freebuff -- Agente de código gratuito (financiado por anúncios)
+https://github.com/Comfy-Org/ComfyUI -- Interface modular por nós para modelos de difusão de imagem/vídeo
+https://github.com/coreyhaines31/marketingskills -- Skills de marketing: CRO, copy, SEO e growth
+https://github.com/crewAIInc/crewAI -- Framework para orquestrar equipes de agentes de IA
+https://github.com/D4Vinci/Scrapling -- Framework de web scraping, de requisição única a crawl completo
+https://github.com/debpalash/VoiceStudio -- Alternativa local ao ElevenLabs: clonagem de voz e dublagem
+https://github.com/deepbeepmeep/WanGP -- Gerador de vídeo com IA para GPUs modestas
+https://github.com/deepseek-ai/deepseek-harness -- Harness de agente da DeepSeek baseado em plugins
+https://github.com/dgtlmoon/changedetection.io -- Monitora mudanças em páginas web e envia alertas
+https://github.com/DietrichGebert/ponytail -- Plugin que faz o agente escrever o mínimo de código
+https://github.com/elie222/inbox-zero -- Assistente de e-mail com IA open source
+https://github.com/emilkowalski/skills -- Skills de design e animação (inclui apple-design)
+https://github.com/ErTasselli/OpenTerminal -- Terminal de trading com dados públicos de mercado grátis
+https://github.com/every-app/open-seo -- Alternativa open source ao Semrush e Ahrefs
+https://github.com/expo/expo -- Framework para apps nativos com React (inclui expo-glass-effect)
+https://github.com/felipenalves/Dokke -- Dock que sincroniza apps entre Mac e outros dispositivos
+https://github.com/FFmpeg/FFmpeg -- Ferramenta de conversão e edição de áudio e vídeo
+https://github.com/firecrawl/anydoc -- Converte Word, PPT, Excel e PDF em Markdown
+https://github.com/firecrawl/firecrawl -- Extrai dados da web para agentes de IA
+https://github.com/garrytan/gstack -- Setup de Claude Code do Garry Tan com 23 skills
+https://github.com/Genymobile/scrcpy -- Espelha e controla celular Android pelo computador
+https://github.com/github/spec-kit -- Toolkit de desenvolvimento guiado por especificação (SDD)
+https://github.com/gitroomhq/postiz-app -- Agendador de redes sociais open source com agentes
+https://github.com/Graphify-Labs/graphify -- Transforma código e docs em grafo de conhecimento consultável
+https://github.com/greensock/gsap-skills -- Skills oficiais da GSAP para animação web
+https://github.com/haydenschmitty/floorplan -- Mapa interativo do seu código desenhado pelo Claude
+https://github.com/helpin-ai/helpin -- Alternativa open source ao Intercom/Linear (suporte, CRM)
+https://github.com/heygen-com/hyperframes -- Escreva HTML e renderize vídeo, feito para agentes
+https://github.com/honojs/hono -- Framework web leve baseado em Web Standards
+https://github.com/hugohe3/ppt-master -- IA que gera apresentações PowerPoint nativas
+https://github.com/img2threejs/img2threejs -- Recria objeto de uma imagem como modelo Three.js
+https://github.com/inbox-zero/inbox-zero-mail -- Cliente de e-mail nativo para macOS (Inbox Zero)
+https://github.com/Jakeschincariol/replica-skill -- 11 skills do Claude para clonar, testar e corrigir apps
+https://github.com/jamiepine/voicebox -- Estúdio de voz local: clonagem e ditado
+https://github.com/jarrodwatts/claude-hud -- Plugin que mostra contexto, ferramentas e agentes ao vivo
+https://github.com/JCodesMore/ai-website-cloner-template -- Clona qualquer site com um comando usando agentes de IA
+https://github.com/JuliusBrussee/caveman -- Skill "homem das cavernas" que corta ~65% dos tokens
+https://github.com/JustVugg/colibri -- Motor de inferência para rodar modelos MoE gigantes em CPU/RAM
+https://github.com/kalil0321/reverse-api-engineer -- Faz engenharia reversa de site em cliente de API tipado
+https://github.com/kiron0/faah -- Extensão VS Code que toca alerta sonoro quando dá erro
+https://github.com/Kritt-ai/open-kritt -- Pesquisa de vulnerabilidades com agentes, self-hosted
+https://github.com/kylezantos/design-motion-principles -- Skill de princípios de motion design para interfaces
+https://github.com/Leonxlnx/taste-skill -- Skills que dão "bom gosto" de design aos agentes
+https://github.com/lfnovo/open-notebook -- Alternativa open source ao NotebookLM
+https://github.com/Lightricks/LTX-2 -- Modelo open source de geração de vídeo com áudio (LTX-2)
+https://github.com/lllyasviel/Fooocus -- Gerador de imagens local simples (Stable Diffusion)
+https://github.com/LofiSu/deepseek-super-agent -- Framework multiagente estilo DeepSeek Super Agent (candidato)
+https://github.com/lottiefiles/motion-design-skill -- Skill de motion design (Lottie/SVG) para agentes
+https://github.com/Mahanaicoach/google-maps-scraper-kit -- Scraper do Google Maps para geração de leads
+https://github.com/marclou/mailcheap -- Newsletter barata: paga só pelos e-mails enviados
+https://github.com/mattpocock/skills -- Skills do Matt Pocock (inclui grill-me)
+https://github.com/microsoft/playwright -- Automação e testes de navegador
+https://github.com/microsoft/playwright-mcp -- MCP do Playwright para o agente controlar o navegador
+https://github.com/microsoft/TRELLIS.2 -- Geração de modelos 3D a partir de imagem
+https://github.com/Mintplex-Labs/anything-llm -- App local de IA com RAG e agentes (AnythingLLM)
+https://github.com/morluto/rea -- Engenharia reversa de qualquer coisa com agentes (CLI + MCP)
+https://github.com/mozilla-ai/llamafile -- Roda LLMs com um único arquivo executável
+https://github.com/msitarzewski/agency-agents -- Agência completa de agentes de IA especializados
+https://github.com/msitarzewski/agency-agents-app -- App nativo para instalar os Agency Agents
+https://github.com/mvanhorn/last30days-skill -- Skill que pesquisa o que a internet disse nos últimos 30 dias
+https://github.com/n8n-io/n8n -- Plataforma de automação de workflows com IA
+https://github.com/nateherkai/roast-room -- Conselho de 7 conselheiros IA que julgam sua ideia
+https://github.com/nextlevelbuilder/ui-ux-pro-max-skill -- Skill de inteligência de UI/UX: paletas e fontes
+https://github.com/nexu-io/open-design -- Workspace de design com agente de IA, local-first
+https://github.com/obra/superpowers -- Framework de skills para planejar e depurar antes de codar
+https://github.com/obra/superpowers-marketplace -- Marketplace de plugins do Superpowers
+https://github.com/ollama/ollama -- Roda modelos de IA localmente
+https://github.com/open-free-llm-api/awesome-freellm-apis -- Lista de 134+ APIs de LLM grátis
+https://github.com/open-jarvis/OpenJarvis -- IA pessoal rodando nos seus dispositivos
+https://github.com/openai/codex-plugin-cc -- Usa o Codex de dentro do Claude Code
+https://github.com/openai/whisper -- Reconhecimento de fala (transcrição) da OpenAI
+https://github.com/openbnb-org/mcp-server-airbnb -- MCP para buscar no Airbnb com IA (provável)
+https://github.com/OpenWhispr/openwhispr -- Ditado por voz local/nuvem, alternativa ao Wispr Flow
+https://github.com/PaddlePaddle/PaddleOCR -- OCR que transforma PDFs e imagens em dados estruturados
+https://github.com/Panniantong/Agent-Reach -- Dá ao agente acesso a Twitter, Reddit, YouTube, GitHub etc.
+https://github.com/pbakaus/impeccable -- Skill de polimento final de frontend
+https://github.com/penpot/penpot -- Alternativa open source ao Figma
+https://github.com/petergyang/no-ai-slop -- Skill que remove 20+ padrões de "AI slop" do texto
+https://github.com/pi-hole/pi-hole -- Bloqueador de anúncios para toda a rede
+https://github.com/pipecat-ai/pipecat -- Framework de agentes de voz em tempo real
+https://github.com/plausible/analytics -- Analytics web sem cookies, alternativa ao Google Analytics
+https://github.com/pocketbase/pocketbase -- Backend realtime open source em um único arquivo
+https://github.com/public-apis/public-apis -- Lista coletiva de APIs gratuitas
+https://github.com/QwenLM/Qwen3-TTS -- Modelos open source de texto para voz da Alibaba Qwen
+https://github.com/remotion-dev/remotion -- Cria vídeos por código com React
+https://github.com/software-mansion/argent -- Agente que controla e depura apps iOS e Android
+https://github.com/SYSTRAN/faster-whisper -- Transcrição Whisper mais rápida com CTranslate2
+https://github.com/tashfeenahmed/freellmapi -- 635 endpoints de LLM grátis numa única API
+https://github.com/thewh1teagle/kokoro-onnx -- Texto para voz com Kokoro e ONNX
+https://github.com/TokenFlux/TokenRouter -- Gateway de LLMs (candidato, não confirmado no post)
+https://github.com/Tongyi-MAI/Z-Image -- Gerador de imagens open source Z-Image (Turbo)
+https://github.com/trailofbits/skills -- Skills de segurança e auditoria da Trail of Bits
+https://github.com/trycompai/crm -- CRM open source feito para agentes de IA (provável)
+https://github.com/usestrix/strix -- Pentest com IA para achar falhas no seu app
+https://github.com/vercel-labs/agent-browser -- CLI de automação de navegador para agentes
+https://github.com/vercel-labs/skills -- Ferramenta npx skills (find-skills) da Vercel
+https://github.com/vinzdg/codenotch -- App macOS que mostra limites de uso do Claude Code/Cursor
+https://github.com/virgiliojr94/book-to-skill -- Transforma livro técnico em PDF numa skill do Claude
+https://github.com/VoltAgent/awesome-claude-code-subagents -- Coleção de 100+ subagentes para Claude Code
+https://github.com/Wan-Video/Wan2.2 -- Modelos open source de geração de vídeo Wan 2.2
+https://github.com/yibie/awesome-jev -- Lista de projetos com o Jev (TypeSafe AI)
+https://github.com/yihui-dev/awesome-opus5-5-videos -- Vídeos virais feitos com Claude Opus 5.5 e prompts
+https://github.com/yt-dlp/yt-dlp -- Baixa vídeos e áudios de milhares de sites
+https://github.com/zanwei/design-dna -- Extrai o "Design DNA" de qualquer UI de referência
