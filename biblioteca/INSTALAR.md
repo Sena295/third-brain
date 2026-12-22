@@ -13,8 +13,8 @@ Este repositório contém **só o código**. Segredos (`.env`) e dados pessoais 
 
 1. Baixe o código:
    ```powershell
-   git clone https://github.com/Sena295/skills.git
-   cd skills
+   git clone https://github.com/Sena295/third-brain.git
+   cd third-brain/biblioteca
    ```
 2. Copie todas as skills para a pasta do Claude Code:
    ```powershell

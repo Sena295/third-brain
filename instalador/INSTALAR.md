@@ -13,8 +13,8 @@ Este repositório contém **só o código**. Segredos (`.env`) e dados pessoais 
 
 1. Baixe o código:
    ```powershell
-   git clone https://github.com/Sena295/instalador-de-bibliotecas.git
-   cd instalador-de-bibliotecas
+   git clone https://github.com/Sena295/third-brain.git
+   cd third-brain/instalador
    ```
 2. Rode o instalador (ele copia para `C:\Instalar` quando estiver numa pasta de rede):
    ```powershell

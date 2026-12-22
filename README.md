@@ -1,12 +1,19 @@
-# Second-Brain
+![Third Brain](docs/banner.png)
 
-![Second Brain: skills ligadas num cérebro](docs/second-brain.svg)
+**As skills e os playbooks que os meus agentes de IA carregam enquanto trabalham.**
 
-**[Ver demo interativa](https://sena295.github.io/Second-brain/)**
+**[Ver demo interativa](https://sena295.github.io/third-brain/)**
 
-> 68 Skills que uso no dia a dia: engenharia de dados, design de interface, automação, ferramentas de IA local e carreira.
+Este repositório junta três que viviam separados, com o histórico de cada um preservado.
 
-Este repositório reúne, de forma pública e reutilizável, meu "segundo cérebro" de skills e instruções persistentes que carrego para o Claude Code / Claude Skills, para que ele já chegue sabendo como eu gosto que código, design e análises sejam entregues.
+| Pasta | Conteúdo | Antes era |
+|---|---|---|
+| [`skills/`](skills/) | Seleção de skills organizada por área, listada abaixo | `Second-brain` |
+| [`superpowers/`](superpowers/) | Skills de processo (planos, depuração, revisão) | `Second-brain` |
+| [`biblioteca/`](biblioteca/) | Biblioteca completa, com script de instalação | `skills` |
+| [`instalador/`](instalador/) | Reinstala programas, pacotes e extensões num computador novo | `instalador-de-bibliotecas` |
+
+![Skills ligadas num cérebro](docs/second-brain.svg)
 
 Uma **skill** aqui é uma pasta com um arquivo `SKILL.md` (metadados `name` + `description` no frontmatter, e instruções no corpo) que o Claude carrega automaticamente quando o pedido combina com a descrição — mais, em alguns casos, arquivos de referência ou scripts auxiliares que só são lidos sob demanda.
 *Obsidian tambem é uma boa alternativa para adicionar essas skills para dar rastreio e facilidade de informacoes para IA
