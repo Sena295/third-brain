@@ -1,50 +1,74 @@
-<!DOCTYPE html>
-<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Second Brain · Demo</title>
-<style>
-:root{--bg:#0b1020;--card:#141a30;--line:#262e4a;--txt:#e6edf7;--mut:#8da2c0}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--txt);font:15px/1.5 "Segoe UI",system-ui,sans-serif}
-.wrap{max-width:1080px;margin:0 auto;padding:24px 18px 60px}
-.hero img{width:100%;border-radius:22px;border:1px solid var(--line);display:block}
-h1{font-size:30px;margin:26px 0 4px}p.lead{color:var(--mut);margin:0 0 20px}
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0}
-.tab{border:1px solid var(--line);background:none;color:var(--mut);border-radius:99px;padding:7px 15px;font:inherit;cursor:pointer}
-.tab.on{color:#0b1020;background:#38bdf8;border-color:#38bdf8;font-weight:600}
-input{width:100%;background:var(--card);border:1px solid var(--line);color:var(--txt);border-radius:12px;padding:11px 14px;font:inherit;margin-bottom:14px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
-.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;transition:.15s}
-.card:hover{border-color:#38bdf8;transform:translateY(-2px)}
-.card code{color:#38bdf8;font-size:14px;font-weight:600}.card p{margin:6px 0 0;color:var(--mut);font-size:13.5px}
-.how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:34px}
-@media(max-width:760px){.how{grid-template-columns:1fr}}
-.how div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:16px}
-.how b{color:#a78bfa}.foot{margin-top:30px;color:var(--mut);font-size:13px}a{color:#7cc4ff}
-</style></head><body><div class="wrap">
-<div class="hero"><img src="second-brain.svg" alt="Second Brain"></div>
-<h1>Explore as skills</h1>
-<p class="lead">Biblioteca pessoal de skills que o Claude Code carrega sozinho quando o pedido combina. Clique numa aba ou busque pelo nome.</p>
-<div class="tabs" id="tabs"></div>
-<input id="q" placeholder="Buscar skill (ex.: contraste, rag, vagas)">
-<div class="grid" id="grid"></div>
-<div class="how">
-<div><b>1. Você pede</b><br>"Monta um dashboard denso e acessível."</div>
-<div><b>2. O Claude combina</b><br>A descrição de cada skill casa com o pedido e só as certas carregam.</div>
-<div><b>3. Resultado consistente</b><br>As mesmas regras valem em toda conversa, sem repetir contexto.</div>
-</div>
-<p class="foot">Demo estática. Código e skills completas em <a href="https://github.com/Sena295/third-brain">github.com/Sena295/third-brain</a>.</p>
-</div>
-<script>
-const DATA={"Design & UI": [{"n": "botoes-e-acoes", "d": "Define hierarquia de botões e mantém o nome da ação constante do início ao fim do fluxo.", "u": "skills/design-ui/botoes-e-acoes/SKILL.md"}, {"n": "brief-antes-do-pixel", "d": "Define público, tom, restrições e diferenciação antes de desenhar ou codar qualquer tela.", "u": "skills/design-ui/brief-antes-do-pixel/SKILL.md"}, {"n": "cards-e-listas", "d": "Escolhe entre card, lista e tabela e estrutura cada item com hierarquia interna clara.", "u": "skills/design-ui/cards-e-listas/SKILL.md"}, {"n": "combo-dashboard", "d": "Empilha 4 skills de design para app ou dashboard — grid, estados de componente, contraste e densidade.", "u": "skills/design-ui/combo-dashboard/SKILL.md"}, {"n": "combo-editorial", "d": "Empilha 4 skills de design para site de marca ou editorial — voz visual, fontes, imagem e microtipografia.", "u": "skills/design-ui/combo-editorial/SKILL.md"}, {"n": "combo-landing", "d": "Empilha 4 skills de design para landing page ou página de produto — elemento assinatura, fontes, cor e hero.", "u": "skills/design-ui/combo-landing/SKILL.md"}, {"n": "combo-mvp", "d": "Empilha 4 skills de design para MVP rápido — shadcn/ui, tema claro/escuro, espaçamento e microcopy.", "u": "skills/design-ui/combo-mvp/SKILL.md"}, {"n": "composicao-de-hero", "d": "Compõe a primeira dobra com o que é mais característico do produto, não o padrão headline + gradiente + botão.", "u": "skills/design-ui/composicao-de-hero/SKILL.md"}, {"n": "contraste-acessivel", "d": "Verifica e corrige contraste de texto, ícones e bordas para WCAG AA em tema claro e escuro.", "u": "skills/design-ui/contraste-acessivel/SKILL.md"}, {"n": "contraste-minimo-AA", "d": "Audita uma tela ou paleta contra os mínimos WCAG AA e reporta pares que falham com correção.", "u": "skills/design-ui/contraste-minimo-AA/SKILL.md"}, {"n": "cor-de-acento", "d": "Define e restringe uma única cor de destaque, usada com moderação para guiar a atenção.", "u": "skills/design-ui/cor-de-acento/SKILL.md"}, {"n": "critica-em-2-passos", "d": "Planeja tokens, critica o plano contra o brief e só então escreve o código.", "u": "skills/design-ui/critica-em-2-passos/SKILL.md"}, {"n": "densidade-e-respiro", "d": "Calibra whitespace intencional e densidade de informação para telas legíveis.", "u": "skills/design-ui/densidade-e-respiro/SKILL.md"}, {"n": "easing-e-timing", "d": "Escolhe curvas e durações naturais e as padroniza em tokens de motion.", "u": "skills/design-ui/easing-e-timing/SKILL.md"}, {"n": "elemento-assinatura", "d": "Escolhe a única coisa memorável de um design e mantém todo o resto quieto.", "u": "skills/design-ui/elemento-assinatura/SKILL.md"}, {"n": "escala-tipografica", "d": "Define uma type scale com tamanhos, pesos e tracking em tokens.", "u": "skills/design-ui/escala-tipografica/SKILL.md"}, {"n": "espacamento-consistente", "d": "Aplica escala de espaçamento baseada em 4/8px, eliminando valores arbitrários.", "u": "skills/design-ui/espacamento-consistente/SKILL.md"}, {"n": "estados-de-componente", "d": "Garante que todo componente cubra loading, vazio, erro, parcial e sucesso.", "u": "skills/design-ui/estados-de-componente/SKILL.md"}, {"n": "estados-de-cor", "d": "Deriva cores de hover, active, focus, disabled, selected e erro a partir dos tokens base.", "u": "skills/design-ui/estados-de-cor/SKILL.md"}, {"n": "foco-visivel-por-teclado", "d": "Garante focus ring visível e ordem de foco correta para navegação por teclado.", "u": "skills/design-ui/foco-visivel-por-teclado/SKILL.md"}, {"n": "fontes-com-caractere", "d": "Substitui fontes default (Inter, Roboto, system-ui) por famílias com personalidade.", "u": "skills/design-ui/fontes-com-caractere/SKILL.md"}, {"n": "formularios", "d": "Constrói formulários com labels visíveis, validação no momento certo e mensagens claras.", "u": "skills/design-ui/formularios/SKILL.md"}, {"n": "grid-de-12-colunas", "d": "Estrutura a página num grid de 12 colunas com gutters e container definidos.", "u": "skills/design-ui/grid-de-12-colunas/SKILL.md"}, {"n": "hierarquia-de-titulos", "d": "Organiza níveis de título (h1–h4, eyebrow, subtítulo) para leitura por varredura.", "u": "skills/design-ui/hierarquia-de-titulos/SKILL.md"}, {"n": "hierarquia-visual", "d": "Define para onde o olho vai primeiro, segundo e terceiro numa tela.", "u": "skills/design-ui/hierarquia-visual/SKILL.md"}, {"n": "iconografia-coerente", "d": "Mantém um só conjunto de ícones com peso, grade e estilo consistentes.", "u": "skills/design-ui/iconografia-coerente/SKILL.md"}, {"n": "imagem-e-textura", "d": "Usa imagens e texturas do universo do assunto em vez de stock genérico.", "u": "skills/design-ui/imagem-e-textura/SKILL.md"}, {"n": "logo-e-lockup", "d": "Define uso, tamanhos mínimos, área de proteção e variações do logo.", "u": "skills/design-ui/logo-e-lockup/SKILL.md"}, {"n": "mensagens-de-erro-especificas", "d": "Escreve mensagens de erro que dizem o que houve e o que fazer.", "u": "skills/design-ui/mensagens-de-erro-especificas/SKILL.md"}, {"n": "microcopy-em-voz-ativa", "d": "Escreve rótulos, botões, títulos e mensagens de interface em voz ativa.", "u": "skills/design-ui/microcopy-em-voz-ativa/SKILL.md"}, {"n": "microinteracoes-com-proposito", "d": "Adiciona microinterações que confirmam ação ou revelam estado, corta as decorativas.", "u": "skills/design-ui/microinteracoes-com-proposito/SKILL.md"}, {"n": "microtipografia", "d": "Corrige aspas curvas, travessões, viúvas, órfãs e ligaduras em texto de interface.", "u": "skills/design-ui/microtipografia/SKILL.md"}, {"n": "motion-com-restricao", "d": "Corta animação excessiva e define um orçamento de movimento para o projeto.", "u": "skills/design-ui/motion-com-restricao/SKILL.md"}, {"n": "navegacao", "d": "Estrutura menus e rótulos pelo que o usuário controla, não pela arquitetura interna.", "u": "skills/design-ui/navegacao/SKILL.md"}, {"n": "numeros-tabulares", "d": "Aplica tabular-nums e formatação correta a tabelas, métricas e preços.", "u": "skills/design-ui/numeros-tabulares/SKILL.md"}, {"n": "paleta-por-hue", "d": "Deriva a paleta inteira de uma cor de marca usando OKLCH.", "u": "skills/design-ui/paleta-por-hue/SKILL.md"}, {"n": "pareamento-de-fontes", "d": "Escolhe um par display + corpo deliberado, em vez do padrão do framework.", "u": "skills/design-ui/pareamento-de-fontes/SKILL.md"}, {"n": "reduced-motion", "d": "Respeita prefers-reduced-motion sem quebrar o feedback da interface.", "u": "skills/design-ui/reduced-motion/SKILL.md"}, {"n": "responsividade-mobile-first", "d": "Constrói layout partindo do mobile e ampliando por breakpoints.", "u": "skills/design-ui/responsividade-mobile-first/SKILL.md"}, {"n": "ritmo-vertical", "d": "Ajusta leading, baseline e espaço entre blocos para ritmo constante.", "u": "skills/design-ui/ritmo-vertical/SKILL.md"}, {"n": "semantica-e-aria", "d": "Usa HTML semântico primeiro e ARIA só quando necessário.", "u": "skills/design-ui/semantica-e-aria/SKILL.md"}, {"n": "shadcn-ui", "d": "Usa shadcn/ui como base de componentes e customiza via tokens, sem visual padrão.", "u": "skills/design-ui/shadcn-ui/SKILL.md"}, {"n": "tema-claro-escuro", "d": "Implementa light e dark mode com tokens semânticos, incluindo opção \"sistema\".", "u": "skills/design-ui/tema-claro-escuro/SKILL.md"}, {"n": "tokens-de-cor", "d": "Define uma paleta fechada de 4-6 cores nomeadas como tokens semânticos.", "u": "skills/design-ui/tokens-de-cor/SKILL.md"}, {"n": "transicoes-de-estado", "d": "Anima a passagem entre estados preservando contexto.", "u": "skills/design-ui/transicoes-de-estado/SKILL.md"}, {"n": "voz-visual-da-marca", "d": "Define o mundo visual de uma marca — atitude, referências e o que ela nunca faz.", "u": "skills/design-ui/voz-visual-da-marca/SKILL.md"}], "Dev tools": [{"n": "anything-llm", "d": "Opera o AnythingLLM local em Docker para RAG sobre documentos — workspaces, embeddings, agentes.", "u": "skills/dev-tools/anything-llm/SKILL.md"}, {"n": "browser-use", "d": "Automatiza o navegador com um agente LLM (Python + Playwright), sem seletores fixos.", "u": "skills/dev-tools/browser-use/SKILL.md"}, {"n": "cline", "d": "Usa a extensão Cline no VS Code como agente de codificação com aprovação por passo e MCP.", "u": "skills/dev-tools/cline/SKILL.md"}, {"n": "comfyui", "d": "Roda e monta workflows de geração de imagem em nós no ComfyUI local.", "u": "skills/dev-tools/comfyui/SKILL.md"}, {"n": "crawl4ai", "d": "Extrai conteúdo de sites em markdown limpo para LLMs com Crawl4AI.", "u": "skills/dev-tools/crawl4ai/SKILL.md"}, {"n": "glm-5-2", "d": "Referência de uso do modelo GLM-5.2 da Z.AI — endpoints, streaming, function calling.", "u": "skills/dev-tools/glm-5-2/SKILL.md"}, {"n": "graphify", "d": "Mapeia um projeto (código, docs, PDFs) em grafo de conhecimento consultável.", "u": "skills/dev-tools/graphify/SKILL.md"}, {"n": "omniroute", "d": "Usa o OmniRoute como gateway único de IA, compatível com OpenAI/Anthropic/Gemini.", "u": "skills/dev-tools/omniroute/SKILL.md"}, {"n": "open-seo", "d": "Opera o OpenSEO — alternativa open-source a Semrush/Ahrefs.", "u": "skills/dev-tools/open-seo/SKILL.md"}, {"n": "pipecat", "d": "Constrói agentes de voz e multimodais em tempo real com Pipecat.", "u": "skills/dev-tools/pipecat/SKILL.md"}, {"n": "plausible", "d": "Opera a instância local do Plausible Analytics (Community Edition em Docker).", "u": "skills/dev-tools/plausible/SKILL.md"}, {"n": "public-apis", "d": "Catálogo comunitário gigante de APIs públicas gratuitas por domínio.", "u": "skills/dev-tools/public-apis/SKILL.md"}, {"n": "rembg", "d": "Remove fundo de imagens localmente com rembg (ONNX/U2Net).", "u": "skills/dev-tools/rembg/SKILL.md"}, {"n": "strix", "d": "Roda o Strix, agente autônomo de pentest de código aberto.", "u": "skills/dev-tools/strix/SKILL.md"}, {"n": "token-saver", "d": "Diagnostica, configura e otimiza o consumo de tokens do Claude Code.", "u": "skills/dev-tools/token-saver/SKILL.md"}], "Carreira": [{"n": "careerbot", "d": "Opera o CareerBot (Job-Hunter), bot Python/Selenium que candidata a vagas por critérios, com limite diário.", "u": "skills/carreira/careerbot/SKILL.md"}, {"n": "careerforge", "d": "Roda o CareerForge dentro do Claude Code para achar vagas, escrever CV/carta sob medida e compilar em PDF.", "u": "skills/carreira/careerforge/SKILL.md"}, {"n": "linkedin-job-applier", "d": "Opera o LinkedIn AI Job Applier Ultimate, bot Python que auto-candidata no LinkedIn e Indeed.", "u": "skills/carreira/linkedin-job-applier/SKILL.md"}], "Escrita": [{"n": "i-have-adhd", "d": "Formata a resposta para leitor com TDAH: ação primeiro, passos numerados, estado reafirmado a cada turno.", "u": "skills/produtividade-escrita/i-have-adhd/SKILL.md"}, {"n": "no-ai-slop", "d": "Edita rascunhos para uma escrita mais afiada e humana, preservando a voz do autor.", "u": "skills/produtividade-escrita/no-ai-slop/SKILL.md"}], "Segundo cérebro": [{"n": "segundo-cerebro", "d": "Playbook técnico para pedidos de código, automação e análise de dados: solução completa, sem inventar colunas ou regras.", "u": "skills/segundo-cerebro/SKILL.md"}]};
-const base='https://github.com/Sena295/third-brain/blob/main/';
-let tab='Todas';
-const names=['Todas',...Object.keys(DATA)];
-const all=Object.entries(DATA).flatMap(([g,l])=>l.map(x=>({...x,g})));
-function draw(){
- document.getElementById('tabs').innerHTML=names.map(n=>`<button class="tab ${n===tab?'on':''}" data-t="${n}">${n}${n==='Todas'?` (${all.length})`:` (${DATA[n].length})`}</button>`).join('');
- const q=document.getElementById('q').value.toLowerCase();
- const list=all.filter(x=>(tab==='Todas'||x.g===tab)&&(x.n+x.d).toLowerCase().includes(q));
- document.getElementById('grid').innerHTML=list.map(x=>`<a class="card" style="text-decoration:none;color:inherit" href="${base+x.u}" target="_blank" rel="noopener"><code>${x.n}</code><p>${x.d}</p></a>`).join('')||'<p class="lead">Nada encontrado.</p>';
-}
-document.getElementById('tabs').onclick=e=>{if(e.target.dataset.t){tab=e.target.dataset.t;draw()}};
-document.getElementById('q').oninput=draw;draw();
-</script></body></html>
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Center Skills · Sena (Demo Interativa)</title>
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div>
+          <h1>Center Skills <span class="owner-pill" title="Demo interativa do repositório Third Brain do Sena">Sena · Demo</span></h1>
+          <p class="subtitle">Catálogo interativo das skills do Third Brain com arquitetura multi-agent, projetos recomendados e cópia direta de SKILL.md.</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <a class="btn btn-primary" href="https://github.com/Sena295/third-brain" target="_blank" rel="noreferrer" title="Abrir repositório Sena295/third-brain no GitHub" style="text-decoration:none">
+          GitHub · third-brain
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/Sena295/third-brain/tree/main/center-skills" target="_blank" rel="noreferrer" title="Baixar app local CenterSkills.exe" style="text-decoration:none">
+          Baixar App Local
+        </a>
+      </div>
+    </header>
+
+    <section class="kpi-strip" id="kpi-strip" aria-label="Resumo do catálogo"></section>
+
+    <section class="toolbar" aria-label="Navegação e filtros">
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab active" data-view="kanban" role="tab" aria-selected="true" title="Quadro Kanban de skills">Quadro</button>
+        <button type="button" class="tab" data-view="inventory" role="tab" aria-selected="false" title="Tabela completa de todas as skills publicadas">Inventário</button>
+      </nav>
+
+      <div class="filters">
+        <div class="search-wrap" title="Buscar por nome, descrição, arquitetura multi-agent ou projeto recomendado">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="filter-search" placeholder="Buscar skill, função, multi-agent, projeto..." autocomplete="off" />
+        </div>
+
+        <select id="filter-source" title="Filtrar por grupo / origem no repositório"></select>
+        <select id="filter-mode" title="Filtrar por arquitetura">
+          <option value="all">Todas arquiteturas</option>
+          <option value="multi-agent">Somente Multi-agent</option>
+          <option value="scripts">Com scripts locais</option>
+          <option value="references">Com referências / playbooks</option>
+        </select>
+      </div>
+    </section>
+
+    <main id="main-content" class="main-content">
+      <div class="loading-box">Carregando catálogo interativo...</div>
+    </main>
+
+    <footer class="page-footer" id="page-footer"></footer>
+  </div>
+
+  <div class="overlay hidden" id="detail-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal" id="detail-modal"></div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./demo.js"></script>
+</body>
+</html>
