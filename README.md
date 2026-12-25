@@ -1,32 +1,53 @@
-![Third Brain](docs/banner.png)
+![Center Skills — Third Brain do Sena](docs/banner.png)
 
-**As skills e os playbooks que os meus agentes de IA carregam enquanto trabalham.**
+**As skills, os playbooks e o organizador local ([Center Skills](center-skills/)) que os meus agentes de IA carregam enquanto trabalham.**
 
-**[Ver demo interativa](https://sena295.github.io/third-brain/)**
+**[Ver demo interativa](https://sena295.github.io/third-brain/)** · **[Documentação do Center Skills](center-skills/README.md)**
 
-Este repositório junta três que viviam separados, com o histórico de cada um preservado.
+Este repositório centraliza o **Center Skills** (organizador visual local com executável Windows) e o backup versionado das minhas skills — funcionando como **plano B direto via GitHub** caso o MCP na Cloudflare (`senaz.com.br`) fique indisponível.
 
-| Pasta | Conteúdo | Antes era |
+| Pasta | Conteúdo | Origem |
 |---|---|---|
-| [`skills/`](skills/) | Seleção de skills organizada por área, listada abaixo | `Second-brain` |
-| [`superpowers/`](superpowers/) | Skills de processo (planos, depuração, revisão) | `Second-brain` |
+| [`center-skills/`](center-skills/) | **Center Skills** — organizador local Kanban + inventário multi-agente + `CenterSkills.exe` | Novo (25/12/2026) |
+| [`skills/`](skills/) | Seleção de skills organizada por área (inclui `pstack-engenharia/` com as ativas de engenharia) | `Second-brain` + Claude Code |
+| [`superpowers/`](superpowers/) | Skills de processo (planos, depuração, revisão, subagentes) | `Second-brain` |
 | [`biblioteca/`](biblioteca/) | Biblioteca completa, com script de instalação | `skills` |
 | [`instalador/`](instalador/) | Reinstala programas, pacotes e extensões num computador novo | `instalador-de-bibliotecas` |
+| [`puxar-skills.ps1`](puxar-skills.ps1) | Script rápido para puxar todas as skills ativas direto do GitHub para `~/.claude/skills` | Fallback do MCP |
+
+## Center Skills (Organizador Local)
+
+O [`center-skills/`](center-skills/) é um aplicativo local em **Node.js puro + HTML/CSS/JS puro** (sem dependências npm, sem banco de dados e sem janela de CMD aberta) que lê todas as pastas de skills da máquina e organiza tudo em um quadro Kanban em modo escuro espacial:
+
+- **Inventário multi-agente**: varre Claude Code (ativas, `_OLD` e plugins), Antigravity, Cursor, Grok CLI, Gemini CLI, `.agents`, Hermes, Codex e Acervo Central.
+- **Ficha detalhada por skill**: ao clicar em qualquer card, mostra o que a skill executa, etapas do `SKILL.md`, arquitetura (**Multi-agent / Subagente / Workflow / Script**), tipos de projeto e aplicação recomendados, uso real, tamanho, data e cópias em outros agentes.
+- **Duplicadas por hash SHA-256**: compara cópias com o mesmo `name` entre agentes e sinaliza divergências de conteúdo.
+- **Uso real**: lê os históricos `.jsonl` do Claude Code (deduplicados por `tool_use.id`) para mostrar quais skills são realmente usadas.
+- **Ativar / Desativar e Copiar sem apagar nada**: move a pasta inteira entre `skills` e `skills_OLD` gravando log auditável; copia entre agentes sem sobrescrever pastas existentes.
+- **Execução com um clique**: clique em `center-skills/CenterSkills.exe` (ou `Iniciar.bat`). Servidor local em `127.0.0.1:8842` com `Status.bat` e `Parar.bat`.
+
+![Ficha detalhada da skill no Center Skills](docs/center-skills-detalhe.png)
 
 ![Skills ligadas num cérebro](docs/second-brain.svg)
 
-Uma **skill** aqui é uma pasta com um arquivo `SKILL.md` (metadados `name` + `description` no frontmatter, e instruções no corpo) que o Claude carrega automaticamente quando o pedido combina com a descrição — mais, em alguns casos, arquivos de referência ou scripts auxiliares que só são lidos sob demanda.
-*Obsidian tambem é uma boa alternativa para adicionar essas skills para dar rastreio e facilidade de informacoes para IA
+Uma **skill** aqui é uma pasta com um arquivo `SKILL.md` (metadados `name` + `description` no frontmatter, e instruções no corpo) que o agente carrega automaticamente quando o pedido combina com a descrição — mais, em alguns casos, arquivos de referência ou scripts auxiliares que só são lidos sob demanda.
 
 ## Estrutura
 
 ```
-skills/
-├── segundo-cerebro/          # playbook de engenharia de dados (Python, Excel, Power BI, dashboards, debug)
-├── design-ui/                # 46 skills — sistema de design, um princípio por skill
-├── dev-tools/                # 15 skills — ferramentas de IA local, automação, scraping
-├── carreira/                 # 3 skills — automação de busca de emprego
-└── produtividade-escrita/    # 2 skills — estilo de escrita e formato de resposta
+third-brain/
+├── center-skills/            # organizador local (Node.js puro + CenterSkills.exe)
+├── puxar-skills.ps1          # fallback rápido para restaurar skills do GitHub
+├── skills/
+│   ├── segundo-cerebro/      # playbook de engenharia de dados (Python, Excel, Power BI, dashboards, debug)
+│   ├── pstack-engenharia/    # 34 skills ativas de engenharia, arquitetura, TDD, review e princípios
+│   ├── design-ui/            # 46 skills — sistema de design, um princípio por skill
+│   ├── dev-tools/            # 15 skills — ferramentas de IA local, automação, scraping
+│   ├── carreira/             # 3 skills — automação de busca de emprego
+│   └── produtividade-escrita/# 2 skills — estilo de escrita e formato de resposta
+├── superpowers/              # 15 skills de processo e orquestração
+├── biblioteca/               # acervo completo sincronizado
+└── instalador/               # reinstalação de ambiente
 ```
 
 ## O que tem aqui
@@ -129,9 +150,37 @@ Como formatar resposta e revisar texto.
 | [`i-have-adhd`](skills/produtividade-escrita/i-have-adhd/SKILL.md) | Formata a resposta para leitor com TDAH: ação primeiro, passos numerados, estado reafirmado a cada turno. |
 | [`no-ai-slop`](skills/produtividade-escrita/no-ai-slop/SKILL.md) | Edita rascunhos para uma escrita mais afiada e humana, preservando a voz do autor. |
 
+### Engenharia & pstack (`skills/pstack-engenharia/`, 34)
+
+Skills ativas de arquitetura, especificação, TDD, investigação, refatoração e princípios de engenharia (`architect`, `interrogate`, `tdd`, `why`, `how`, `reflect`, `unslop`, `poteto-mode`, `arena`, `automate-me`, `figure-it-out`, `show-me-your-work`, `typescript-best-practices`, `setup-pstack` e 20 `principle-*`).
+
 ## Como usar
 
-### Claude Code / Claude Skills
+### Plano B — Puxar todas as skills direto do GitHub (fallback do MCP)
+
+Além do MCP na Cloudflare (`senaz.com.br`), este repositório serve como espelho imediato caso o MCP esteja fora do ar ou em uma máquina nova:
+
+```powershell
+git -c core.longpaths=true clone https://github.com/Sena295/third-brain.git
+cd third-brain
+.\puxar-skills.ps1
+```
+
+Opções úteis:
+
+- `.\puxar-skills.ps1` — copia o conjunto ativo (`segundo-cerebro`, `pstack-engenharia`, `superpowers` e skills sincronizadas) para `%USERPROFILE%\.claude\skills`, pulando pastas que já existem (nunca sobrescreve por padrão).
+- `.\puxar-skills.ps1 -Conjunto todas` — copia toda a biblioteca do repositório.
+- `.\puxar-skills.ps1 -Destino "$env:USERPROFILE\.cursor\skills"` — instala diretamente em outro agente.
+- `.\puxar-skills.ps1 -Sobrescrever` — atualiza também as pastas já existentes.
+
+Para abrir o organizador visual localmente após clonar:
+
+```powershell
+cd center-skills
+.\CenterSkills.exe
+```
+
+### Claude Code / Claude Skills (manual)
 
 Copie a pasta da skill que quiser para o diretório de skills do seu usuário ou projeto:
 

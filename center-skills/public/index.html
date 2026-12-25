@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="pt-BR" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Center Skills · Sena</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <span></span><span></span><span></span>
+        </div>
+        <div>
+          <h1>Center Skills <span class="owner-pill" title="Organizador pessoal de skills do Sena">Sena</span></h1>
+          <p class="subtitle" id="subtitle">Inventário local de skills multi-agente, uso real, duplicadas por hash e controle seguro de pastas.</p>
+        </div>
+      </div>
+
+      <div class="top-actions">
+        <button type="button" class="btn btn-ghost" id="btn-rescan" title="Reescanear todas as pastas de skills e históricos JSONL agora">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><polyline points="21 3 21 9 15 9"/></svg>
+          <span>Atualizar</span>
+        </button>
+      </div>
+    </header>
+
+    <section class="kpi-strip" id="kpi-strip" aria-label="Resumo do inventário"></section>
+
+    <section class="toolbar" aria-label="Navegação e filtros">
+      <nav class="tabs" role="tablist">
+        <button type="button" class="tab active" data-view="kanban" role="tab" aria-selected="true" title="Quadro Kanban de skills (Ativas, Em teste e Desativadas)">Quadro</button>
+        <button type="button" class="tab" data-view="inventory" role="tab" aria-selected="false" title="Tabela densa com todas as skills de todos os agentes">Inventário</button>
+        <button type="button" class="tab" data-view="duplicates" role="tab" aria-selected="false" title="Skills com o mesmo nome em múltiplos agentes comparadas por hash SHA-256">Duplicadas</button>
+        <button type="button" class="tab" data-view="log" role="tab" aria-selected="false" title="Histórico auditável de todas as movimentações e cópias de pastas">Log</button>
+      </nav>
+
+      <div class="filters">
+        <div class="search-wrap" title="Buscar por nome, descrição, caminho, projeto recomendado ou conteúdo">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input type="search" id="filter-search" placeholder="Buscar skill, função, multi-agent, projeto..." autocomplete="off" />
+        </div>
+
+        <select id="filter-source" title="Filtrar por agente ou pasta de origem"></select>
+        <select id="filter-group" title="Filtrar por família ou origem da skill"></select>
+        <select id="filter-mode" title="Filtrar por arquitetura ou comportamento">
+          <option value="all">Todas arquiteturas</option>
+          <option value="multi-agent">Somente Multi-agent</option>
+          <option value="used">Somente com uso real</option>
+          <option value="unused">Sem uso registrado</option>
+          <option value="duplicated">Duplicadas (2+ locais)</option>
+          <option value="divergent">Duplicadas divergentes</option>
+          <option value="favorite">Favoritas</option>
+        </select>
+
+        <button type="button" class="btn btn-chip" id="btn-kanban-scope" title="Alternar quadro entre somente Claude Code (ativáveis) e todos os agentes">
+          Escopo: Claude Code
+        </button>
+      </div>
+    </section>
+
+    <main id="main-content" class="main-content">
+      <div class="loading-box">Carregando inventário de skills...</div>
+    </main>
+
+    <footer class="page-footer" id="page-footer"></footer>
+  </div>
+
+  <div class="overlay hidden" id="detail-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal" id="detail-modal"></div>
+  </div>
+
+  <div class="toast hidden" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="/app.js"></script>
+</body>
+</html>
